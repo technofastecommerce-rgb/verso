@@ -72,6 +72,7 @@ function inicio(){
       <div><h2>Modo repaso</h2><p>Combina autores y practica con tests, tarjetas y ejercicios.</p></div>
       <a class="btn crema" href="#repaso">Empezar repaso ${icon('flecha')}</a>
     </section>
+    ${accesoJuego()}
     <footer><button onclick="fuentes()">Fuentes y créditos</button></footer>
   </div>`;
 }
@@ -402,10 +403,11 @@ function ruta(){
   const a=autores.find(b=>b.id===id);
   cabecera(['apuntes','repaso'].includes(id)?id:'inicio');
   if(id==='apuntes') apuntes(autores.find(b=>b.id===sub),Number(num));
+  else if(id==='repaso' && sub==='quien-es-quien') jugarQuien(Number(num)-1);
   else if(id==='repaso') configurar(sub);
   else if(a) autor(a,rutas.includes(sub)?sub:'contexto');
   else inicio();
-  document.title=(a?.nombre||({repaso:'Repaso',apuntes:'Apuntes completos'}[id]||'Antología poética'))+' · Verso';
+  document.title=(a?.nombre||({repaso:sub==='quien-es-quien'?'¿Quién es quién?':'Repaso',apuntes:'Apuntes completos'}[id]||'Antología poética'))+' · Verso';
   window.scrollTo(0,0);
   main.focus({preventScroll:true});
   if(a && sub==='obra' && num==='otras') irSeccion('otras');
